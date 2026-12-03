@@ -138,3 +138,140 @@ footer {
 .footer-links { display: flex; gap: 22px; justify-content: center; margin-bottom: 12px; }
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--teal); }
+
+/* ---------- قسم الكورسات ---------- */
+[hidden] { display: none !important; }
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+  text-align: right;
+}
+
+.course-card { display: flex; flex-direction: column; background: var(--navy); }
+
+.course-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.course-head h3 { margin-bottom: 10px; }
+
+.course-level {
+  flex: 0 0 auto;
+  font-size: .78rem;
+  color: var(--teal);
+  border: 1px solid rgba(0,196,204,.45);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.course-meta { margin-top: auto; padding-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.course-badge {
+  font-size: .8rem;
+  color: var(--teal);
+  background: rgba(0,196,204,.1);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.course-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+.btn-sm { padding: 9px 20px; font-size: .95rem; border-radius: 10px; }
+
+.course-card-empty {
+  grid-column: 1 / -1;
+  max-width: 560px;
+  margin: 0 auto;
+  border-style: dashed;
+  border-color: rgba(0,196,204,.35);
+}
+.course-card-empty h3 { color: var(--white); }
+
+/* ---------- نافذة الكورس ---------- */
+dialog#course-dialog {
+  width: min(760px, 94vw);
+  padding: 0;
+  border: 1px solid rgba(245,247,250,.12);
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: inherit;
+  text-align: right;
+}
+dialog#course-dialog::backdrop { background: rgba(4,7,18,.72); }
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(245,247,250,.08);
+}
+.dialog-head h3 { font-size: 1.1rem; color: var(--teal); }
+
+#course-dialog-close {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+#course-dialog-close:hover { color: var(--white); }
+#course-dialog-close:focus { outline: none; }
+#course-dialog-close:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
+
+.dialog-body { padding: 18px 20px 22px; max-height: 78vh; overflow: auto; }
+
+.framebox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 46vh;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.framebox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.lesson-list { display: flex; flex-direction: column; gap: 8px; }
+
+.lesson-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: right;
+  background: var(--navy);
+  border: 1px solid rgba(245,247,250,.1);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: .98rem;
+  cursor: pointer;
+}
+.lesson-btn:hover, .lesson-btn.is-active { border-color: var(--teal); }
+
+.lesson-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0,196,204,.14);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+}
+
+#course-dialog-open { margin-top: 14px; }
+
+@media (max-width: 520px) {
+  .course-actions .btn { flex: 1 1 100%; text-align: center; }
+}
+
+.lesson-hint { color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
