@@ -69,7 +69,17 @@
   </div>
 </section>
 
-<section class="section section-alt" id="contact">
+<section class="section section-alt" id="courses">
+  <h2>الكورسات</h2>
+  <p class="lead">
+    هنا بننشر الكورسات ومواد الشرح: كل كورس فيه حلقاته وملفاته، والملفات نفسها متخزّنة على
+    <span class="en">Google Drive</span> والموقع ده هو الواجهة اللي تتصفح منها.
+  </p>
+  <div id="courses-grid" class="courses-grid"></div>
+  <noscript><p class="lead">فعّل الجافاسكريبت عشان تشوف الكورسات.</p></noscript>
+</section>
+
+<section class="section" id="contact">
   <h2>كلّمنا</h2>
   <p class="lead">عندك فكرة مشروع؟ ابعتلنا في أي وقت وهنرد عليك.</p>
   <div class="contact-list">
@@ -90,5 +100,20 @@
   <p>© 2026 فرقة — Ferqa. كل الحقوق محفوظة.</p>
 </footer>
 
+<dialog id="course-dialog" aria-labelledby="course-dialog-title">
+  <div class="dialog-head">
+    <h3 id="course-dialog-title">الكورس</h3>
+    <button type="button" id="course-dialog-close" aria-label="اقفل">&#10005;</button>
+  </div>
+  <div class="dialog-body">
+    <div id="course-dialog-framebox" class="framebox" hidden>
+      <iframe id="course-dialog-frame" title="مشغّل الملف" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div id="course-dialog-list" class="lesson-list"></div>
+    <a id="course-dialog-open" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener" hidden>افتح الملف في Drive</a>
+  </div>
+</dialog>
+
+<script src="courses.js" defer></script>
 </body>
 </html>
